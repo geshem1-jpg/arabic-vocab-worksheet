@@ -836,6 +836,7 @@ let studentName = '';
 let activityStartTime = null;
 const sectionScores = { match: 0, fill: 0, cross: 0, ws: 0 };
 const sectionTotals = { match: 11, fill: 9, cross: 10, ws: 10 };
+const errorLog = { match: [], fill: [], cross: [] };
 
 // ===== LOGIN =====
 document.getElementById('studentNameInput').addEventListener('keydown', function(e) {
@@ -899,15 +900,37 @@ function showSection(idx) {
 }
 
 // ===== COMPLETION CODE GENERATION =====
+function generateReport() {
+  const now = new Date();
+  const elapsed = activityStartTime ? Math.round((now - activityStartTime) / 60000) : 0;
+  const report = {
+    v: 1,
+    name: studentName,
+    date: now.toLocaleDateString('he-IL'),
+    time: now.toLocaleTimeString('he-IL', {hour:'2-digit', minute:'2-digit'}),
+    minutes: elapsed,
+    scores: {
+      match: sectionScores.match + '/' + sectionTotals.match,
+      mc: sectionScores.fill + '/' + sectionTotals.fill,
+      cross: sectionScores.cross + '/' + sectionTotals.cross,
+      ws: sectionScores.ws + '/' + sectionTotals.ws
+    },
+    total: (sectionScores.match + sectionScores.fill + sectionScores.cross + sectionScores.ws) + '/' + (sectionTotals.match + sectionTotals.fill + sectionTotals.cross + sectionTotals.ws),
+    errors: {
+      match: errorLog.match,
+      mc: errorLog.fill,
+      cross: errorLog.cross
+    }
+  };
+  return btoa(unescape(encodeURIComponent(JSON.stringify(report))));
+}
+
 function generateCode(name, scores, date) {
-  // Create a verifiable code: encodes name hash + scores + date
   const nameHash = Array.from(name).reduce((h, c) => ((h << 5) - h + c.charCodeAt(0)) | 0, 0);
   const absHash = Math.abs(nameHash) % 10000;
   const total = scores.match + scores.fill + scores.cross + scores.ws;
   const dateStr = date.toLocaleDateString('he-IL').replace(/\./g,'');
-  // Format: SH-[nameHash]-[scores]-[date abbrev]
-  const code = `SH-${absHash.toString().padStart(4,'0')}-${scores.match}${scores.fill}${scores.cross}${scores.ws}-${total}-${dateStr.slice(-4)}`;
-  return code;
+  return 'SH-' + absHash.toString().padStart(4,'0') + '-' + scores.match + scores.fill + scores.cross + scores.ws + '-' + total + '-' + dateStr.slice(-4);
 }
 
 function renderCompletion() {
@@ -955,29 +978,28 @@ function renderCompletion() {
       <div class="cert-code-section">
         <div class="title">📋 קוד אימות למורה — לחצו להעתקה</div>
         <div class="cert-code" onclick="copyCode(this)">${code}</div>
-        <div class="cert-code-hint">שלחו את הקוד הזה למורה כהוכחה על ביצוע הפעילות</div>
+        <div class="cert-code-hint">לחצו כאן ושלחו למורה בוואטסאפ — הקוד כולל את כל פרטי הפעילות</div>
       </div>
       <div class="cert-time">⏱️ זמן פעילות: ${elapsed} דקות | 📅 ${now.toLocaleDateString('he-IL')} ${now.toLocaleTimeString('he-IL', {hour:'2-digit', minute:'2-digit'})}</div>
     </div>
     <div class="card" style="margin-top:1rem; background:#f8fafc; text-align:center;">
       <div style="font-size:0.95rem; color:var(--text-light); line-height:1.8;">
         <strong style="color:var(--navy);">👩‍🏫 הסבר למורה:</strong><br>
-        קוד האימות מכיל: זיהוי התלמיד/ה, הציונים בכל חלק, והתאריך.<br>
-        מבנה הקוד: <span style="direction:ltr; display:inline-block; font-family:monospace; background:#e2e8f0; padding:2px 8px; border-radius:6px;">SH-[שם]-[ציונים]-[סה"כ]-[תאריך]</span><br>
-        ניתן להצליב עם שם התלמיד/ה ותאריך הגשה לאימות.
+        לחיצה על הקוד מעתיקה דו"ח מלא הכולל: ציונים, טעויות, ותאריך.<br>
+        הדביקו את הטקסט המועתק בכלי הפענוח כדי לראות פירוט מלא.
       </div>
     </div>
   `;
 }
 
 function copyCode(el) {
-  const text = el.textContent;
-  navigator.clipboard.writeText(studentName + ' | ' + text).then(() => {
+  const report = generateReport();
+  const copyText = '📋 ' + studentName + '\n' + el.textContent + '\n---\n' + report;
+  navigator.clipboard.writeText(copyText).then(() => {
     const toast = document.getElementById('copyToast');
     toast.classList.add('show');
     setTimeout(() => toast.classList.remove('show'), 2000);
   }).catch(() => {
-    // Fallback: select text
     const range = document.createRange();
     range.selectNodeContents(el);
     window.getSelection().removeAllRanges();
@@ -1080,10 +1102,11 @@ function selectMean(el, m) {
     if (matchCorrect === 11) launchConfetti();
   } else {
     el.classList.add('wrong');
+    errorLog.match.push({ q: matchSelected.tr, answered: m, correct: matchSelected.correctM });
     setTimeout(()=>el.classList.remove('wrong'), 500);
   }
 }
-function resetMatch() { sectionScores.match = 0; updateProgress(); buildMatch(); }
+function resetMatch() { errorLog.match = []; sectionScores.match = 0; updateProgress(); buildMatch(); }
 buildMatch();
 
 // ===== SECTION 2: MULTIPLE CHOICE =====
@@ -1146,6 +1169,7 @@ function checkMC(qi, el) {
     allOpts.forEach(function(o) { if (o !== el) o.classList.add('disabled'); });
   } else {
     el.classList.add('wrong');
+    errorLog.fill.push({ q: mcData[qi].m, answered: val, correct: correct });
     allOpts.forEach(function(o) {
       if (o.dataset.val === correct) o.classList.add('reveal');
       else if (o !== el) o.classList.add('disabled');
@@ -1162,7 +1186,7 @@ function normalize(s) {
   return s.replace(/[\u05B0-\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05C7]/g,'')
            .replace(/[\u05F3']/g,'').replace(/[-]/g,'').replace(/\s+/g,'').trim();
 }
-function resetFill() { sectionScores.fill = 0; updateProgress(); buildFill(); }
+function resetFill() { errorLog.fill = []; sectionScores.fill = 0; updateProgress(); buildFill(); }
 buildFill();
 
 // ===== SECTION 3: CROSSWORD =====
@@ -1220,10 +1244,13 @@ function buildCross() {
 }
 function checkAllCross() {
   crossCorrect = 0;
+  errorLog.cross = [];
   crossData.forEach((c,ri) => {
     let correct = true;
+    let studentWord = '';
     for (let j=0; j<c.word.length; j++) {
       const inp = document.getElementById(`cx${ri}_${j}`);
+      studentWord += inp.value || '_';
       const isOk = normalize(inp.value) === normalize(c.word[j]);
       inp.classList.remove('correct','wrong');
       if (!inp.classList.contains('hint')) inp.classList.add(isOk ? 'correct' : 'wrong');
@@ -1231,13 +1258,14 @@ function checkAllCross() {
     }
     document.getElementById(`crossSt${ri}`).textContent = correct ? '✅' : '❌';
     if (correct) crossCorrect++;
+    else errorLog.cross.push({ q: c.clue, answered: studentWord, correct: c.word });
   });
   document.getElementById('crossScore').textContent = crossCorrect + ' / 10';
   sectionScores.cross = crossCorrect;
   updateProgress();
   if (crossCorrect === 10) launchConfetti();
 }
-function resetCross() { sectionScores.cross = 0; updateProgress(); buildCross(); }
+function resetCross() { errorLog.cross = []; sectionScores.cross = 0; updateProgress(); buildCross(); }
 buildCross();
 
 // ===== SECTION 4: WORD SEARCH =====
