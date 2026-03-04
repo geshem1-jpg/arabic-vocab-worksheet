@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>דף עבודה: מושגים בערבית מדוברת</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0f1b3d;
+  --blue: #2563eb;
+  --blue-light: #dbeafe;
+  --blue-glow: #3b82f6;
+  --gold: #f59e0b;
+  --gold-light: #fef3c7;
+  --green: #10b981;
+  --green-light: #d1fae5;
+  --red: #ef4444;
+  --red-light: #fee2e2;
+  --bg: #f0f4ff;
+  --card: #ffffff;
+  --text: #1e293b;
+  --text-light: #64748b;
+  --radius: 16px;
+  --shadow: 0 4px 24px rgba(15,27,61,0.08);
+  --shadow-hover: 0 8px 40px rgba(15,27,61,0.14);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'Heebo', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Animated background */
+body::before {
+  content: '';
+  position: fixed;
+  top: -50%; left: -50%;
+  width: 200%; height: 200%;
+  background: radial-gradient(ellipse at 30% 20%, rgba(37,99,235,0.06) 0%, transparent 50%),
+              radial-gradient(ellipse at 70% 80%, rgba(245,158,11,0.05) 0%, transparent 50%);
+  animation: bgFloat 20s ease-in-out infinite alternate;
+  z-index: -1;
+}
+@keyframes bgFloat {
+  0% { transform: translate(0,0) rotate(0deg); }
+  100% { transform: translate(-3%,3%) rotate(2deg); }
+}
+
+.app-header {
+  background: linear-gradient(135deg, var(--navy) 0%, #1e3a8a 50%, #2563eb 100%);
+  padding: 2.5rem 2rem 2rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.app-header::after {
+  content: '';
+  position: absolute;
+  bottom: -2px; left: 0; right: 0;
+  height: 40px;
+  background: var(--bg);
+  border-radius: 50% 50% 0 0;
+}
+.app-header h1 {
+  font-family: 'Rubik', sans-serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 0.3rem;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.2);
+}
+.app-header p {
+  color: rgba(255,255,255,0.75);
+  font-size: 1.05rem;
+  font-weight: 300;
+}
+
+/* Tab navigation */
+.tabs {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1.2rem 1rem 0;
+  flex-wrap: wrap;
+}
+.tab-btn {
+  font-family: 'Heebo', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  padding: 0.6rem 1.2rem;
+  border: 2px solid transparent;
+  border-radius: 50px;
+  background: var(--card);
+  color: var(--text-light);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  position: relative;
+  overflow: hidden;
+}
+.tab-btn::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(135deg, var(--blue), var(--gold));
+  opacity: 0;
+  transition: opacity 0.3s;
+  border-radius: 50px;
+}
+.tab-btn:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.tab-btn.active {
+  background: linear-gradient(135deg, var(--navy), var(--blue));
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 4px 16px rgba(37,99,235,0.3);
+}
+.tab-emoji { margin-left: 0.3rem; font-size: 1.1rem; }
+
+.container { max-width: 900px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+
+.section { display: none; animation: fadeIn 0.4s ease; }
+.section.active { display: block; }
+@keyframes fadeIn { from { opacity:0; transform: translateY(12px); } to { opacity:1; transform: translateY(0); } }
+
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.5rem;
+  margin-bottom: 1.2rem;
+  transition: box-shadow 0.3s;
+}
+.card:hover { box-shadow: var(--shadow-hover); }
+
+.section-title {
+  font-family: 'Rubik', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 0.5rem;
+}
+.section-desc {
+  color: var(--text-light);
+  font-size: 0.95rem;
+  margin-bottom: 1.2rem;
+  line-height: 1.6;
+}
+
+/* Score bar */
+.score-bar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.8rem 1.2rem;
+  background: linear-gradient(135deg, var(--gold-light), #fff8e1);
+  border-radius: 12px;
+  margin-bottom: 1.2rem;
+  border: 1px solid rgba(245,158,11,0.2);
+}
+.score-bar .emoji { font-size: 1.6rem; }
+.score-bar .label { font-weight: 500; color: var(--navy); }
+.score-bar .score { font-family: 'Rubik', sans-serif; font-size: 1.4rem; font-weight: 700; color: var(--gold); margin-right: auto; }
+
+/* ===== SECTION 1: VOCAB TABLE ===== */
+.vocab-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  font-size: 0.92rem;
+}
+.vocab-table thead th {
+  background: var(--navy);
+  color: #fff;
+  padding: 0.75rem 0.6rem;
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-align: center;
+}
+.vocab-table tbody td {
+  padding: 0.6rem;
+  text-align: center;
+  border-bottom: 1px solid #f1f5f9;
+  transition: background 0.2s;
+}
+.vocab-table tbody tr:nth-child(even) { background: #f8faff; }
+.vocab-table tbody tr:hover { background: var(--blue-light); }
+.vocab-table .num { font-weight: 700; color: var(--blue); width: 40px; }
+.vocab-table .ar { font-size: 1.05rem; direction: rtl; }
+.vocab-table .tr { font-family: 'Heebo', sans-serif; color: var(--navy); font-weight: 500; }
+
+/* ===== SECTION 2: MATCHING ===== */
+.match-container { display: flex; flex-direction: column; gap: 0.8rem; }
+.match-row {
+  display: grid;
+  grid-template-columns: 1fr 60px 1fr;
+  align-items: center;
+  gap: 0.5rem;
+}
+.match-item {
+  padding: 0.7rem 1rem;
+  border-radius: 12px;
+  font-weight: 500;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.25s;
+  text-align: center;
+  user-select: none;
+}
+.match-trans {
+  background: var(--blue-light);
+  color: var(--navy);
+  border: 2px solid transparent;
+}
+.match-trans:hover, .match-trans.selected { border-color: var(--blue); background: #bfdbfe; transform: scale(1.03); }
+.match-mean {
+  background: var(--gold-light);
+  color: #92400e;
+  border: 2px solid transparent;
+}
+.match-mean:hover, .match-mean.selected { border-color: var(--gold); background: #fde68a; transform: scale(1.03); }
+.match-arrow { text-align: center; font-size: 1.2rem; color: var(--text-light); }
+.match-item.correct { background: var(--green-light) !important; border-color: var(--green) !important; color: #065f46 !important; }
+.match-item.wrong { background: var(--red-light) !important; border-color: var(--red) !important; animation: shake 0.4s; }
+@keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
+
+.match-grid {
+  display: flex;
+  gap: 1rem;
+}
+.match-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.match-col-header {
+  font-weight: 700;
+  color: var(--navy);
+  text-align: center;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--blue-light);
+  margin-bottom: 0.3rem;
+}
+
+/* ===== SECTION 3: MULTIPLE CHOICE ===== */
+.mc-item {
+  padding: 1rem 0;
+  border-bottom: 1px solid #f1f5f9;
+}
+.mc-item:last-child { border-bottom: none; }
+.mc-question {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 0.7rem;
+}
+.mc-num {
+  width: 32px; height: 32px;
+  background: var(--navy);
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+.mc-meaning {
+  font-weight: 600;
+  color: var(--navy);
+  font-size: 1.05rem;
+}
+.mc-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  padding-right: 2.8rem;
+}
+.mc-option {
+  padding: 0.6rem 1rem;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  background: #fafbff;
+  cursor: pointer;
+  text-align: center;
+  font-family: 'Heebo', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--navy);
+  transition: all 0.25s;
+  user-select: none;
+}
+.mc-option:hover:not(.disabled) {
+  border-color: var(--blue);
+  background: var(--blue-light);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(37,99,235,0.1);
+}
+.mc-option.correct {
+  border-color: var(--green);
+  background: var(--green-light);
+  color: #065f46;
+  cursor: default;
+}
+.mc-option.correct::before {
+  content: '✅ ';
+}
+.mc-option.wrong {
+  border-color: var(--red);
+  background: var(--red-light);
+  color: #991b1b;
+  animation: shake 0.4s;
+  cursor: default;
+}
+.mc-option.wrong::before {
+  content: '❌ ';
+}
+.mc-option.disabled {
+  opacity: 0.5;
+  cursor: default;
+  pointer-events: none;
+}
+.mc-option.reveal {
+  border-color: var(--green);
+  background: var(--green-light);
+  color: #065f46;
+  opacity: 1 !important;
+}
+@media (max-width: 500px) {
+  .mc-options { grid-template-columns: 1fr; padding-right: 0; }
+}
+
+/* ===== SECTION 4: CROSSWORD ===== */
+.cross-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.8rem;
+  flex-wrap: wrap;
+}
+.cross-num {
+  width: 28px; height: 28px;
+  background: var(--blue);
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.8rem;
+  flex-shrink: 0;
+}
+.cross-clue {
+  min-width: 120px;
+  font-weight: 500;
+  color: var(--text);
+  font-size: 0.95rem;
+}
+.cross-boxes {
+  display: flex;
+  gap: 4px;
+  direction: rtl;
+}
+.cross-box {
+  width: 38px; height: 42px;
+  border: 2px solid var(--navy);
+  border-radius: 6px;
+  text-align: center;
+  font-family: 'Heebo', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--navy);
+  outline: none;
+  transition: all 0.2s;
+  background: #fff;
+  direction: rtl;
+}
+.cross-box:focus { border-color: var(--blue-glow); box-shadow: 0 0 0 3px rgba(59,130,246,0.2); }
+.cross-box.hint { background: var(--blue-light); color: var(--blue); }
+.cross-box.correct { background: var(--green-light); border-color: var(--green); }
+.cross-box.wrong { background: var(--red-light); border-color: var(--red); animation: shake 0.4s; }
+.cross-status { margin-right: auto; font-size: 1.2rem; }
+
+/* ===== SECTION 5: WORD SEARCH ===== */
+.ws-grid-wrapper {
+  display: flex;
+  justify-content: center;
+  margin: 1rem 0;
+}
+.ws-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 3px;
+  max-width: 520px;
+  width: 100%;
+}
+.ws-cell {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Rubik', sans-serif;
+  font-size: clamp(0.85rem, 2.5vw, 1.15rem);
+  font-weight: 600;
+  color: var(--navy);
+  background: #fff;
+  border: 1.5px solid #d4dbed;
+  border-radius: 5px;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.15s;
+}
+.ws-cell:hover { background: var(--blue-light); transform: scale(1.08); }
+.ws-cell.selected { background: #93c5fd; color: #fff; border-color: var(--blue); }
+.ws-cell.found { background: var(--green); color: #fff; border-color: #059669; transform: scale(1.05); }
+
+.ws-words {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+.ws-word {
+  padding: 0.5rem 0.8rem;
+  background: #f1f5f9;
+  border-radius: 8px;
+  font-weight: 500;
+  text-align: center;
+  transition: all 0.3s;
+  font-size: 0.9rem;
+}
+.ws-word.found {
+  background: var(--green-light);
+  color: #065f46;
+  text-decoration: line-through;
+}
+.ws-word .meaning { font-size: 0.8rem; color: var(--text-light); display: block; }
+
+/* Buttons */
+.btn {
+  font-family: 'Heebo', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 0.7rem 1.8rem;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--blue), var(--navy));
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(37,99,235,0.3);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(37,99,235,0.4); }
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold), #d97706);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(245,158,11,0.3);
+}
+.btn-center { display: flex; justify-content: center; gap: 0.8rem; margin-top: 1.2rem; flex-wrap: wrap; }
+
+/* Confetti */
+.confetti-container { position: fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:9999; }
+.confetti-piece {
+  position: absolute;
+  width: 10px; height: 10px;
+  top: -20px;
+  animation: confettiFall 3s ease-out forwards;
+}
+@keyframes confettiFall {
+  0% { transform: translateY(0) rotate(0deg); opacity:1; }
+  100% { transform: translateY(100vh) rotate(720deg); opacity:0; }
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .app-header h1 { font-size: 1.6rem; }
+  .tabs { gap: 0.3rem; }
+  .tab-btn { font-size: 0.82rem; padding: 0.5rem 0.8rem; }
+  .match-grid { flex-direction: column; }
+  .fill-item { flex-wrap: wrap; }
+  .cross-item { flex-direction: column; align-items: flex-start; }
+  .login-card { margin: 1rem; padding: 2rem 1.5rem; }
+  .cert-card { padding: 1.5rem; }
+}
+
+/* ===== LOGIN SCREEN ===== */
+.login-screen {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(135deg, #0f1b3d 0%, #1e3a8a 40%, #2563eb 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  animation: fadeIn 0.5s ease;
+}
+.login-card {
+  background: #fff;
+  border-radius: 24px;
+  padding: 3rem 2.5rem;
+  text-align: center;
+  max-width: 440px;
+  width: 90%;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  animation: loginPop 0.6s cubic-bezier(0.34,1.56,0.64,1);
+}
+@keyframes loginPop { from { transform: scale(0.8) translateY(30px); opacity:0; } to { transform: scale(1) translateY(0); opacity:1; } }
+.login-icon { font-size: 4rem; margin-bottom: 0.5rem; }
+.login-card h2 { font-family: 'Rubik', sans-serif; font-size: 1.8rem; color: var(--navy); margin-bottom: 0.4rem; }
+.login-card p { color: var(--text-light); margin-bottom: 1.5rem; font-size: 1rem; }
+.login-input {
+  width: 100%;
+  font-family: 'Heebo', sans-serif;
+  font-size: 1.15rem;
+  padding: 0.85rem 1.2rem;
+  border: 2px solid #e2e8f0;
+  border-radius: 14px;
+  outline: none;
+  text-align: center;
+  direction: rtl;
+  transition: all 0.3s;
+  margin-bottom: 1rem;
+  background: #f8faff;
+}
+.login-input:focus { border-color: var(--blue); box-shadow: 0 0 0 4px rgba(37,99,235,0.12); }
+.login-btn { width: 100%; font-size: 1.15rem; padding: 0.85rem; border-radius: 14px; }
+.login-error { color: var(--red); font-size: 0.9rem; margin-top: 0.8rem; min-height: 1.2em; }
+
+/* ===== STUDENT BAR ===== */
+.student-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  margin-top: 0.8rem;
+  padding: 0.5rem 1.2rem;
+  background: rgba(255,255,255,0.12);
+  border-radius: 50px;
+  max-width: 400px;
+  margin-left: auto;
+  margin-right: auto;
+  backdrop-filter: blur(4px);
+}
+.student-bar span:first-child {
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+.progress-mini {
+  flex: 1;
+  height: 8px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 10px;
+  overflow: hidden;
+  min-width: 80px;
+}
+.progress-mini-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold), #fbbf24);
+  border-radius: 10px;
+  transition: width 0.6s cubic-bezier(0.4,0,0.2,1);
+}
+.progress-label {
+  color: var(--gold);
+  font-weight: 700;
+  font-size: 0.9rem;
+  min-width: 35px;
+  text-align: left;
+}
+
+/* ===== TAB COMPLETE ===== */
+.tab-complete {
+  background: linear-gradient(135deg, var(--gold-light), #fef3c7) !important;
+  color: #92400e !important;
+}
+.tab-complete.active {
+  background: linear-gradient(135deg, var(--gold), #d97706) !important;
+  color: #fff !important;
+}
+
+/* ===== COMPLETION SCREEN ===== */
+.cert-card {
+  background: linear-gradient(135deg, #fffbeb, #fff);
+  border: 3px solid var(--gold);
+  border-radius: 20px;
+  padding: 2.5rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.cert-card::before {
+  content: '';
+  position: absolute;
+  top: -2px; left: -2px; right: -2px; bottom: -2px;
+  background: linear-gradient(135deg, var(--gold), var(--blue), var(--gold), var(--green));
+  border-radius: 22px;
+  z-index: -1;
+  background-size: 300% 300%;
+  animation: borderGlow 4s ease infinite;
+}
+@keyframes borderGlow { 0%,100%{background-position:0% 50%} 50%{background-position:100% 50%} }
+.cert-icon { font-size: 4rem; margin-bottom: 0.5rem; }
+.cert-title { font-family:'Rubik',sans-serif; font-size:1.6rem; color:var(--navy); margin-bottom:0.3rem; }
+.cert-student { font-size:1.3rem; color:var(--blue); font-weight:700; margin-bottom:1.2rem; }
+.cert-scores {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+}
+.cert-score-item {
+  background: #fff;
+  padding: 0.7rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+.cert-score-item .label { font-size:0.82rem; color:var(--text-light); }
+.cert-score-item .value { font-family:'Rubik',sans-serif; font-size:1.3rem; font-weight:700; color:var(--navy); }
+.cert-code-section {
+  background: var(--navy);
+  color: #fff;
+  padding: 1.2rem;
+  border-radius: 14px;
+  margin-top: 1rem;
+}
+.cert-code-section .title { font-size:0.9rem; color:rgba(255,255,255,0.7); margin-bottom:0.5rem; }
+.cert-code {
+  font-family: 'Rubik', monospace;
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: var(--gold);
+  background: rgba(255,255,255,0.08);
+  padding: 0.6rem 1.2rem;
+  border-radius: 10px;
+  display: inline-block;
+  cursor: pointer;
+  transition: all 0.2s;
+  user-select: all;
+  direction: ltr;
+}
+.cert-code:hover { background: rgba(255,255,255,0.15); }
+.cert-code-hint { font-size:0.8rem; color:rgba(255,255,255,0.5); margin-top:0.5rem; }
+.cert-time { font-size:0.9rem; color:var(--text-light); margin-top:1rem; }
+.copy-toast {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--navy);
+  color: #fff;
+  padding: 0.7rem 1.5rem;
+  border-radius: 12px;
+  font-weight: 600;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+  opacity: 0;
+  transition: all 0.3s;
+  z-index: 999;
+}
+.copy-toast.show { opacity:1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <h1>🦁 מושגים בערבית מדוברת</h1>
+  <p>מתוך מסמך מבצע "שאגת הארי" — דף עבודה אינטראקטיבי</p>
+  <div class="student-bar" id="studentBar" style="display:none;">
+    <span id="studentNameDisplay"></span>
+    <div class="progress-mini" id="progressMini">
+      <div class="progress-mini-fill" id="progressMiniFill" style="width:0%"></div>
+    </div>
+    <span class="progress-label" id="progressLabel">0%</span>
+  </div>
+</header>
+
+<!-- LOGIN SCREEN -->
+<div id="loginScreen" class="login-screen">
+  <div class="login-card">
+    <div class="login-icon">🦁</div>
+    <h2>!ברוכים הבאים</h2>
+    <p>הכניסו את השם שלכם כדי להתחיל את הפעילות</p>
+    <input type="text" id="studentNameInput" class="login-input" placeholder="השם המלא שלכם..." autofocus>
+    <button class="btn btn-primary login-btn" id="startBtn" onclick="startActivity()">🚀 התחילו!</button>
+    <div class="login-error" id="loginError"></div>
+  </div>
+</div>
+
+<!-- COMPLETION SCREEN -->
+<nav class="tabs" id="mainTabs" style="display:none;">
+  <button class="tab-btn active" onclick="showSection(0)"><span class="tab-emoji">📖</span> טבלת מושגים</button>
+  <button class="tab-btn" onclick="showSection(1)"><span class="tab-emoji">🔗</span> התאמה</button>
+  <button class="tab-btn" onclick="showSection(2)"><span class="tab-emoji">✏️</span> השלמה</button>
+  <button class="tab-btn" onclick="showSection(3)"><span class="tab-emoji">🧩</span> תשבץ</button>
+  <button class="tab-btn" onclick="showSection(4)"><span class="tab-emoji">🔍</span> מילה מסתתרת</button>
+  <button class="tab-btn tab-complete" onclick="showSection(5)"><span class="tab-emoji">🏅</span> סיכום</button>
+</nav>
+
+<div class="container">
+
+<!-- ===== SECTION 0: VOCAB TABLE ===== -->
+<div class="section active" id="sec0">
+  <div class="card">
+    <div class="section-title">📖 חלק א׳: טבלת מושגים</div>
+    <div class="section-desc">למדו את 21 המושגים. לחצו על שורה כדי להדגיש אותה.</div>
+    <table class="vocab-table">
+      <thead><tr><th>מס׳</th><th>משמעות בעברית</th><th>תעתיק בעברית</th><th>ערבית בכתב</th></tr></thead>
+      <tbody id="vocabBody"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ===== SECTION 1: MATCHING ===== -->
+<div class="section" id="sec1">
+  <div class="card">
+    <div class="section-title">🔗 חלק ב׳: התאימו בין התעתיק למשמעות</div>
+    <div class="section-desc">לחצו על מושג בתעתיק (כחול) ואז על המשמעות הנכונה בעברית (צהוב).</div>
+    <div class="score-bar">
+      <span class="emoji">⭐</span>
+      <span class="label">ניקוד:</span>
+      <span class="score" id="matchScore">0 / 11</span>
+    </div>
+    <div class="match-grid">
+      <div class="match-col">
+        <div class="match-col-header">תעתיק בעברית</div>
+        <div id="matchTransCol"></div>
+      </div>
+      <div class="match-col">
+        <div class="match-col-header">משמעות בעברית</div>
+        <div id="matchMeanCol"></div>
+      </div>
+    </div>
+    <div class="btn-center"><button class="btn btn-gold" onclick="resetMatch()">🔄 התחלה מחדש</button></div>
+  </div>
+</div>
+
+<!-- ===== SECTION 2: MULTIPLE CHOICE ===== -->
+<div class="section" id="sec2">
+  <div class="card">
+    <div class="section-title">✏️ חלק ג׳: בחרו את התעתיק הנכון</div>
+    <div class="section-desc">לכל משמעות בעברית, בחרו את התעתיק הנכון מבין האפשרויות.</div>
+    <div class="score-bar">
+      <span class="emoji">🎯</span>
+      <span class="label">ניקוד:</span>
+      <span class="score" id="fillScore">0 / 9</span>
+    </div>
+    <div id="fillContainer"></div>
+    <div class="btn-center">
+      <button class="btn btn-gold" onclick="resetFill()">🔄 התחלה מחדש</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SECTION 3: CROSSWORD ===== -->
+<div class="section" id="sec3">
+  <div class="card">
+    <div class="section-title">🧩 חלק ד׳: תשבץ מושגים</div>
+    <div class="section-desc">קראו את ההגדרה וכתבו את התעתיק בעברית. אות אחת בכל תא. האותיות הכחולות הן רמזים!</div>
+    <div class="score-bar">
+      <span class="emoji">🏆</span>
+      <span class="label">ניקוד:</span>
+      <span class="score" id="crossScore">0 / 10</span>
+    </div>
+    <div id="crossContainer"></div>
+    <div class="btn-center">
+      <button class="btn btn-primary" onclick="checkAllCross()">✅ בדקו הכל</button>
+      <button class="btn btn-gold" onclick="resetCross()">🔄 התחלה מחדש</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SECTION 4: WORD SEARCH ===== -->
+<div class="section" id="sec4">
+  <div class="card">
+    <div class="section-title">🔍 חלק ה׳: מילה מסתתרת</div>
+    <div class="section-desc">מצאו את 10 המושגים בתעתיק המסתתרים בטבלה. לחצו על האות הראשונה ואז על האות האחרונה של המילה (בשורה, מימין לשמאל).</div>
+    <div class="score-bar">
+      <span class="emoji">🔎</span>
+      <span class="label">נמצאו:</span>
+      <span class="score" id="wsScore">0 / 10</span>
+    </div>
+    <div class="ws-grid-wrapper"><div class="ws-grid" id="wsGrid"></div></div>
+    <div class="ws-words" id="wsWords"></div>
+    <div class="btn-center"><button class="btn btn-gold" onclick="resetWS()">🔄 התחלה מחדש</button></div>
+  </div>
+</div>
+
+<!-- ===== SECTION 5: COMPLETION ===== -->
+<div class="section" id="sec5" style="display:none;"></div>
+
+</div>
+
+<div class="confetti-container" id="confetti"></div>
+<div class="copy-toast" id="copyToast">✅ הקוד הועתק!</div>
+
+<script>
+// ===== DATA =====
+const terms = [
+  { ar:"عملية", tr:"עמליה", trFull:"עַמַלִיֶּה", m:"מבצע" },
+  { ar:"تصفية", tr:"תצפיה", trFull:"תַצְפִּיֶּה", m:"חיסול" },
+  { ar:"المرشد الأعلى", tr:"אל-מורשד אל-אעלא", trFull:"אל-מֻרְשִׁד אל-אַעְלַא", m:"המנהיג העליון" },
+  { ar:"الحرس الثوري", tr:"אל-חרס את-תורי", trFull:"אל-חַרְס את׳-ת׳וֹרִי", m:"משמרות המהפכה" },
+  { ar:"صواريخ", tr:"צואריח", trFull:"צַוַארִיח׳", m:"טילים" },
+  { ar:"نظام الإرهاب", tr:"נטאם אל-ארהאב", trFull:"נִט׳אם אל-אִרְהַאבּ", m:"משטר הטרור" },
+  { ar:"ضربة مفاجئة", tr:"צרבה מפאגאה", trFull:"צַ׳רְבֶּה מְפַאגְ׳אֶה", m:"מכת פתע" },
+  { ar:"دفاع جوي", tr:"דפאע גוי", trFull:"דִפַאע גַ׳וּוִי", m:"הגנה אווירית" },
+  { ar:"قيادة وسيطرة", tr:"קיאדה וסיטרה", trFull:"קִיַאדֶה וְסֵיטְרֶה", m:"פיקוד ושליטה" },
+  { ar:"سلاح نووي", tr:"סלאח נווי", trFull:"סְלַאח נַוַוִי", m:"נשק גרעיני" },
+  { ar:"محور المقاومة", tr:"מחור אל-מקאומה", trFull:"מִחְוַר אל-מֻקַאוְמֶה", m:"ציר ההתנגדות" },
+  { ar:"تهديد", tr:"תהדיד", trFull:"תַהְדִיד", m:"איום" },
+  { ar:"معركة", tr:"מערכה", trFull:"מַעְרַכֶּה", m:"מערכה" },
+  { ar:"منظمة إرهابية", tr:"מנטמה ארהאביה", trFull:"מֻנַט׳מֶה אִרְהַאבִּיֶּה", m:"ארגון טרור" },
+  { ar:"استراتيجية", tr:"אסתראתיגיה", trFull:"אִסְתְרַאתִיגִ׳יֶּה", m:"אסטרטגיה" },
+  { ar:"الدمار الشامل", tr:"אד-דמאר אש-שאמל", trFull:"אד-דַמַאר אש-שַׁאמִל", m:"השמדה המונית" },
+  { ar:"أمن المعلومات", tr:"אמן אל-מעלומאת", trFull:"אַמְן אל-מַעְלוּמַאת", m:"ביטחון מידע" },
+  { ar:"المستوى السياسي", tr:"אל-מסתוא אס-סיאסי", trFull:"אל-מֻסְתַוַא אס-סִיַאסִי", m:"הדרג המדיני" },
+  { ar:"قطاع", tr:"קטאע", trFull:"קִטַאע", m:"גזרה / מגזר" },
+  { ar:"ردع", tr:"רדע", trFull:"רַדְע", m:"הרתעה" },
+  { ar:"زئير الأسد", tr:"זאיר אל-אסד", trFull:"זַאִיר אל-אַסַד", m:"שאגת הארי" },
+];
+
+// ===== STUDENT STATE =====
+let studentName = '';
+let activityStartTime = null;
+const sectionScores = { match: 0, fill: 0, cross: 0, ws: 0 };
+const sectionTotals = { match: 11, fill: 9, cross: 10, ws: 10 };
+
+// ===== LOGIN =====
+document.getElementById('studentNameInput').addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') startActivity();
+});
+
+function startActivity() {
+  const name = document.getElementById('studentNameInput').value.trim();
+  if (name.length < 2) {
+    document.getElementById('loginError').textContent = 'נא להכניס שם מלא (לפחות 2 תווים)';
+    document.getElementById('studentNameInput').style.borderColor = '#ef4444';
+    return;
+  }
+  studentName = name;
+  activityStartTime = new Date();
+  document.getElementById('loginScreen').style.display = 'none';
+  document.getElementById('mainTabs').style.display = 'flex';
+  document.getElementById('studentBar').style.display = 'flex';
+  document.getElementById('studentNameDisplay').textContent = '👋 ' + studentName;
+  updateProgress();
+}
+
+// ===== PROGRESS =====
+function updateProgress() {
+  const total = sectionTotals.match + sectionTotals.fill + sectionTotals.cross + sectionTotals.ws;
+  const score = sectionScores.match + sectionScores.fill + sectionScores.cross + sectionScores.ws;
+  const pct = Math.round((score / total) * 100);
+  document.getElementById('progressMiniFill').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = pct + '%';
+  // Auto-update completion screen if visible
+  if (document.getElementById('sec5').style.display !== 'none') {
+    renderCompletion();
+  }
+}
+
+// ===== TAB NAV =====
+const sectionIds = ['sec0','sec1','sec2','sec3','sec4','sec5'];
+
+function showSection(idx) {
+  sectionIds.forEach((id, i) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (i === idx) {
+      el.style.display = 'block';
+      el.classList.add('active');
+    } else {
+      el.style.display = (i < 5) ? '' : 'none';
+      el.classList.remove('active');
+      if (i < 5) el.style.display = '';
+    }
+  });
+  // Handle visibility: non-active regular sections are hidden via CSS (.section without .active)
+  sectionIds.forEach((id, i) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.classList.toggle('active', i === idx);
+    if (i === 5) el.style.display = (idx === 5) ? 'block' : 'none';
+  });
+  document.querySelectorAll('.tab-btn').forEach((b,i) => b.classList.toggle('active', i===idx));
+  if (idx === 5) renderCompletion();
+}
+
+// ===== COMPLETION CODE GENERATION =====
+function generateCode(name, scores, date) {
+  // Create a verifiable code: encodes name hash + scores + date
+  const nameHash = Array.from(name).reduce((h, c) => ((h << 5) - h + c.charCodeAt(0)) | 0, 0);
+  const absHash = Math.abs(nameHash) % 10000;
+  const total = scores.match + scores.fill + scores.cross + scores.ws;
+  const dateStr = date.toLocaleDateString('he-IL').replace(/\./g,'');
+  // Format: SH-[nameHash]-[scores]-[date abbrev]
+  const code = `SH-${absHash.toString().padStart(4,'0')}-${scores.match}${scores.fill}${scores.cross}${scores.ws}-${total}-${dateStr.slice(-4)}`;
+  return code;
+}
+
+function renderCompletion() {
+  const screen = document.getElementById('sec5');
+  const now = new Date();
+  const elapsed = activityStartTime ? Math.round((now - activityStartTime) / 60000) : 0;
+  const total = sectionScores.match + sectionScores.fill + sectionScores.cross + sectionScores.ws;
+  const maxTotal = sectionTotals.match + sectionTotals.fill + sectionTotals.cross + sectionTotals.ws;
+  const pct = Math.round((total / maxTotal) * 100);
+  const code = generateCode(studentName, sectionScores, now);
+
+  let emoji = '📝';
+  let message = 'עדיין יש מה להשלים!';
+  if (pct >= 90) { emoji = '🏆'; message = 'מעולה! ציון מרשים ביותר!'; }
+  else if (pct >= 70) { emoji = '🌟'; message = 'כל הכבוד! עבודה טובה מאוד!'; }
+  else if (pct >= 50) { emoji = '💪'; message = 'בדרך הנכונה! נסו לשפר עוד!'; }
+
+  screen.innerHTML = `
+    <div class="card cert-card">
+      <div class="cert-icon">${emoji}</div>
+      <div class="cert-title">${message}</div>
+      <div class="cert-student">${studentName}</div>
+      <div class="cert-scores">
+        <div class="cert-score-item">
+          <div class="label">🔗 התאמה</div>
+          <div class="value">${sectionScores.match} / ${sectionTotals.match}</div>
+        </div>
+        <div class="cert-score-item">
+          <div class="label">✏️ השלמה</div>
+          <div class="value">${sectionScores.fill} / ${sectionTotals.fill}</div>
+        </div>
+        <div class="cert-score-item">
+          <div class="label">🧩 תשבץ</div>
+          <div class="value">${sectionScores.cross} / ${sectionTotals.cross}</div>
+        </div>
+        <div class="cert-score-item">
+          <div class="label">🔍 מילה מסתתרת</div>
+          <div class="value">${sectionScores.ws} / ${sectionTotals.ws}</div>
+        </div>
+      </div>
+      <div class="cert-score-item" style="background:${pct>=70?'var(--green-light)':'var(--gold-light)'}; padding:1rem; border-radius:14px; margin-bottom:1rem;">
+        <div class="label">ציון כולל</div>
+        <div class="value" style="font-size:2rem; color:${pct>=70?'var(--green)':'var(--gold)'}">${total} / ${maxTotal} (${pct}%)</div>
+      </div>
+      <div class="cert-code-section">
+        <div class="title">📋 קוד אימות למורה — לחצו להעתקה</div>
+        <div class="cert-code" onclick="copyCode(this)">${code}</div>
+        <div class="cert-code-hint">שלחו את הקוד הזה למורה כהוכחה על ביצוע הפעילות</div>
+      </div>
+      <div class="cert-time">⏱️ זמן פעילות: ${elapsed} דקות | 📅 ${now.toLocaleDateString('he-IL')} ${now.toLocaleTimeString('he-IL', {hour:'2-digit', minute:'2-digit'})}</div>
+    </div>
+    <div class="card" style="margin-top:1rem; background:#f8fafc; text-align:center;">
+      <div style="font-size:0.95rem; color:var(--text-light); line-height:1.8;">
+        <strong style="color:var(--navy);">👩‍🏫 הסבר למורה:</strong><br>
+        קוד האימות מכיל: זיהוי התלמיד/ה, הציונים בכל חלק, והתאריך.<br>
+        מבנה הקוד: <span style="direction:ltr; display:inline-block; font-family:monospace; background:#e2e8f0; padding:2px 8px; border-radius:6px;">SH-[שם]-[ציונים]-[סה"כ]-[תאריך]</span><br>
+        ניתן להצליב עם שם התלמיד/ה ותאריך הגשה לאימות.
+      </div>
+    </div>
+  `;
+}
+
+function copyCode(el) {
+  const text = el.textContent;
+  navigator.clipboard.writeText(studentName + ' | ' + text).then(() => {
+    const toast = document.getElementById('copyToast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2000);
+  }).catch(() => {
+    // Fallback: select text
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    window.getSelection().removeAllRanges();
+    window.getSelection().addRange(range);
+  });
+}
+
+// ===== CONFETTI =====
+function launchConfetti() {
+  const container = document.getElementById('confetti');
+  const colors = ['#f59e0b','#2563eb','#10b981','#ef4444','#8b5cf6','#ec4899'];
+  for (let i=0; i<60; i++) {
+    const piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    piece.style.left = Math.random()*100+'%';
+    piece.style.background = colors[Math.floor(Math.random()*colors.length)];
+    piece.style.animationDelay = Math.random()*1.5+'s';
+    piece.style.borderRadius = Math.random()>0.5 ? '50%' : '2px';
+    piece.style.width = (6+Math.random()*8)+'px';
+    piece.style.height = (6+Math.random()*8)+'px';
+    container.appendChild(piece);
+  }
+  setTimeout(()=>container.innerHTML='', 4000);
+}
+
+// ===== SECTION 0: VOCAB TABLE =====
+(function() {
+  const tbody = document.getElementById('vocabBody');
+  terms.forEach((t,i) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td class="num">${i+1}</td><td>${t.m}</td><td class="tr">${t.trFull}</td><td class="ar">${t.ar}</td>`;
+    tr.onclick = () => tr.classList.toggle('highlighted');
+    tbody.appendChild(tr);
+  });
+})();
+
+// ===== SECTION 1: MATCHING =====
+let matchSelected = null;
+let matchCorrect = 0;
+const matchData = [
+  { tr:"צַוַארִיח׳", m:"טילים" },
+  { tr:"תַצְפִּיֶּה", m:"חיסול" },
+  { tr:"דִפַאע גַ׳וּוִי", m:"הגנה אווירית" },
+  { tr:"רַדְע", m:"הרתעה" },
+  { tr:"מַעְרַכֶּה", m:"מערכה" },
+  { tr:"תַהְדִיד", m:"איום" },
+  { tr:"קִטַאע", m:"גזרה / מגזר" },
+  { tr:"אַמְן אל-מַעְלוּמַאת", m:"ביטחון מידע" },
+  { tr:"צַ׳רְבֶּה מְפַאגְ׳אֶה", m:"מכת פתע" },
+  { tr:"סְלַאח נַוַוִי", m:"נשק גרעיני" },
+  { tr:"זַאִיר אל-אַסַד", m:"שאגת הארי" },
+];
+
+function buildMatch() {
+  const transCol = document.getElementById('matchTransCol');
+  const meanCol = document.getElementById('matchMeanCol');
+  transCol.innerHTML = '';
+  meanCol.innerHTML = '';
+  matchCorrect = 0;
+  matchSelected = null;
+  document.getElementById('matchScore').textContent = '0 / 11';
+
+  const shuffledMeans = [...matchData].sort(()=>Math.random()-0.5);
+
+  matchData.forEach((d,i) => {
+    const el = document.createElement('div');
+    el.className = 'match-item match-trans';
+    el.textContent = d.tr;
+    el.dataset.idx = i;
+    el.onclick = () => selectTrans(el, i);
+    transCol.appendChild(el);
+  });
+  shuffledMeans.forEach((d,i) => {
+    const el = document.createElement('div');
+    el.className = 'match-item match-mean';
+    el.textContent = d.m;
+    el.dataset.m = d.m;
+    el.onclick = () => selectMean(el, d.m);
+    meanCol.appendChild(el);
+  });
+}
+
+function selectTrans(el, idx) {
+  if (el.classList.contains('correct')) return;
+  document.querySelectorAll('.match-trans').forEach(e=>e.classList.remove('selected'));
+  el.classList.add('selected');
+  matchSelected = { el, idx, tr: matchData[idx].tr, correctM: matchData[idx].m };
+}
+function selectMean(el, m) {
+  if (!matchSelected || el.classList.contains('correct')) return;
+  if (m === matchSelected.correctM) {
+    matchSelected.el.classList.remove('selected');
+    matchSelected.el.classList.add('correct');
+    el.classList.add('correct');
+    matchCorrect++;
+    sectionScores.match = matchCorrect;
+    document.getElementById('matchScore').textContent = matchCorrect + ' / 11';
+    matchSelected = null;
+    updateProgress();
+    if (matchCorrect === 11) launchConfetti();
+  } else {
+    el.classList.add('wrong');
+    setTimeout(()=>el.classList.remove('wrong'), 500);
+  }
+}
+function resetMatch() { sectionScores.match = 0; updateProgress(); buildMatch(); }
+buildMatch();
+
+// ===== SECTION 2: MULTIPLE CHOICE =====
+const mcData = [
+  { m:"משמרות המהפכה", correct:"אל-חַרְס את׳-ת׳וֹרִי", wrong:["אל-מֻרְשִׁד אל-אַעְלַא","מִחְוַר אל-מֻקַאוְמֶה","אד-דַמַאר אש-שַׁאמִל"] },
+  { m:"משטר הטרור", correct:"נִט׳אם אל-אִרְהַאבּ", wrong:["קִיַאדֶה וְסֵיטְרֶה","אַמְן אל-מַעְלוּמַאת","תַהְדִיד"] },
+  { m:"ציר ההתנגדות", correct:"מִחְוַר אל-מֻקַאוְמֶה", wrong:["אל-מֻסְתַוַא אס-סִיַאסִי","צַוַארִיח׳","רַדְע"] },
+  { m:"פיקוד ושליטה", correct:"קִיַאדֶה וְסֵיטְרֶה", wrong:["דִפַאע גַ׳וּוִי","אַמְן אל-מַעְלוּמַאת","נִט׳אם אל-אִרְהַאבּ"] },
+  { m:"השמדה המונית", correct:"אד-דַמַאר אש-שַׁאמִל", wrong:["צַ׳רְבֶּה מְפַאגְ׳אֶה","מַעְרַכֶּה","סְלַאח נַוַוִי"] },
+  { m:"הדרג המדיני", correct:"אל-מֻסְתַוַא אס-סִיַאסִי", wrong:["אל-חַרְס את׳-ת׳וֹרִי","קִטַאע","תַצְפִּיֶּה"] },
+  { m:"ארגון טרור", correct:"מֻנַט׳מֶה אִרְהַאבִּיֶּה", wrong:["אִסְתְרַאתִיגִ׳יֶּה","עַמַלִיֶּה","רַדְע"] },
+  { m:"המנהיג העליון", correct:"אל-מֻרְשִׁד אל-אַעְלַא", wrong:["אל-מֻסְתַוַא אס-סִיַאסִי","זַאִיר אל-אַסַד","נִט׳אם אל-אִרְהַאבּ"] },
+  { m:"שאגת הארי", correct:"זַאִיר אל-אַסַד", wrong:["תַהְדִיד","צַוַארִיח׳","מַעְרַכֶּה"] },
+];
+let mcCorrect = 0;
+let mcAnswered = [];
+
+function shuffleArr(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function buildFill() {
+  const container = document.getElementById('fillContainer');
+  container.innerHTML = '';
+  mcCorrect = 0;
+  mcAnswered = Array(mcData.length).fill(false);
+  document.getElementById('fillScore').textContent = '0 / 9';
+
+  mcData.forEach((q, qi) => {
+    const options = shuffleArr([q.correct, ...q.wrong]);
+    const div = document.createElement('div');
+    div.className = 'mc-item';
+    
+    let optsHtml = '';
+    options.forEach((opt, oi) => {
+      optsHtml += '<div class="mc-option" data-qi="'+qi+'" data-val="'+opt+'" onclick="checkMC('+qi+', this)">'+opt+'</div>';
+    });
+    
+    div.innerHTML = '<div class="mc-question"><div class="mc-num">'+(qi+1)+'</div><div class="mc-meaning">מהו התעתיק של: <strong>'+q.m+'</strong>?</div></div><div class="mc-options" id="mcOpts'+qi+'">'+optsHtml+'</div>';
+    container.appendChild(div);
+  });
+}
+
+function checkMC(qi, el) {
+  if (mcAnswered[qi]) return;
+  mcAnswered[qi] = true;
+  const val = el.dataset.val;
+  const correct = mcData[qi].correct;
+  const optionsDiv = document.getElementById('mcOpts' + qi);
+  const allOpts = optionsDiv.querySelectorAll('.mc-option');
+
+  if (val === correct) {
+    el.classList.add('correct');
+    mcCorrect++;
+    allOpts.forEach(function(o) { if (o !== el) o.classList.add('disabled'); });
+  } else {
+    el.classList.add('wrong');
+    allOpts.forEach(function(o) {
+      if (o.dataset.val === correct) o.classList.add('reveal');
+      else if (o !== el) o.classList.add('disabled');
+    });
+  }
+
+  sectionScores.fill = mcCorrect;
+  document.getElementById('fillScore').textContent = mcCorrect + ' / 9';
+  updateProgress();
+  if (mcCorrect === 9) launchConfetti();
+}
+
+function normalize(s) {
+  return s.replace(/[\u05B0-\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05C7]/g,'')
+           .replace(/[\u05F3']/g,'').replace(/[-]/g,'').replace(/\s+/g,'').trim();
+}
+function resetFill() { sectionScores.fill = 0; updateProgress(); buildFill(); }
+buildFill();
+
+// ===== SECTION 3: CROSSWORD =====
+const crossData = [
+  { word:"עמליה", clue:"מבצע", hints:{0:"ע",4:"ה"} },
+  { word:"תצפיה", clue:"חיסול", hints:{1:"צ"} },
+  { word:"מערכה", clue:"מערכה", hints:{2:"ר"} },
+  { word:"תהדיד", clue:"איום", hints:{0:"ת"} },
+  { word:"קטאע", clue:"גזרה / מגזר", hints:{1:"ט"} },
+  { word:"רדע", clue:"הרתעה", hints:{2:"ע"} },
+  { word:"דפאע", clue:"הגנה (אווירית)", hints:{2:"א"} },
+  { word:"סלאח", clue:"נשק (גרעיני)", hints:{0:"ס"} },
+  { word:"צואריח", clue:"טילים", hints:{3:"ר"} },
+  { word:"זאיר", clue:'שאגה ("שאגת הארי")', hints:{0:"ז"} },
+];
+let crossCorrect = 0;
+
+function buildCross() {
+  const container = document.getElementById('crossContainer');
+  container.innerHTML = '';
+  crossCorrect = 0;
+  document.getElementById('crossScore').textContent = '0 / 10';
+  crossData.forEach((c,ri) => {
+    const item = document.createElement('div');
+    item.className = 'cross-item';
+    item.innerHTML = `<div class="cross-num">${ri+1}</div><div class="cross-clue">${c.clue}</div><div class="cross-boxes" id="crossRow${ri}"></div><div class="cross-status" id="crossSt${ri}"></div>`;
+    container.appendChild(item);
+    const boxesDiv = item.querySelector('.cross-boxes');
+    for (let j=0; j<c.word.length; j++) {
+      const inp = document.createElement('input');
+      inp.type = 'text';
+      inp.maxLength = 1;
+      inp.className = 'cross-box';
+      inp.id = `cx${ri}_${j}`;
+      if (c.hints[j]) {
+        inp.value = c.hints[j];
+        inp.classList.add('hint');
+        inp.readOnly = true;
+      }
+      inp.addEventListener('input', function() {
+        if (this.value.length === 1) {
+          const next = document.getElementById(`cx${ri}_${j+1}`);
+          if (next && !next.readOnly) next.focus();
+        }
+      });
+      inp.addEventListener('keydown', function(e) {
+        if (e.key === 'Backspace' && !this.value) {
+          const prev = document.getElementById(`cx${ri}_${j-1}`);
+          if (prev && !prev.readOnly) prev.focus();
+        }
+      });
+      boxesDiv.appendChild(inp);
+    }
+  });
+}
+function checkAllCross() {
+  crossCorrect = 0;
+  crossData.forEach((c,ri) => {
+    let correct = true;
+    for (let j=0; j<c.word.length; j++) {
+      const inp = document.getElementById(`cx${ri}_${j}`);
+      const isOk = normalize(inp.value) === normalize(c.word[j]);
+      inp.classList.remove('correct','wrong');
+      if (!inp.classList.contains('hint')) inp.classList.add(isOk ? 'correct' : 'wrong');
+      if (!isOk) correct = false;
+    }
+    document.getElementById(`crossSt${ri}`).textContent = correct ? '✅' : '❌';
+    if (correct) crossCorrect++;
+  });
+  document.getElementById('crossScore').textContent = crossCorrect + ' / 10';
+  sectionScores.cross = crossCorrect;
+  updateProgress();
+  if (crossCorrect === 10) launchConfetti();
+}
+function resetCross() { sectionScores.cross = 0; updateProgress(); buildCross(); }
+buildCross();
+
+// ===== SECTION 4: WORD SEARCH =====
+const wsWords = [
+  { word:"עמליה", m:"מבצע", row:0, col:1, found:false },
+  { word:"תצפיה", m:"חיסול", row:2, col:5, found:false },
+  { word:"תהדיד", m:"איום", row:3, col:1, found:false },
+  { word:"מערכה", m:"מערכה", row:6, col:3, found:false },
+  { word:"קטאע", m:"גזרה", row:4, col:-1, found:false }, // will place manually
+  { word:"רדע", m:"הרתעה", row:10, col:8, found:false },
+  { word:"דפאע", m:"הגנה", row:5, col:0, found:false },
+  { word:"סלאח", m:"נשק", row:8, col:1, found:false },
+  { word:"צואריח", m:"טילים", row:4, col:2, found:false },
+  { word:"זאיר", m:"שאגה", row:9, col:5, found:false },
+];
+
+// Build a 12x12 grid with words placed horizontally RTL
+const gridSize = 12;
+const fillerLetters = "אבגדהוזחטיכלמנסעפצקרשת";
+let grid = [];
+
+function buildGrid() {
+  grid = Array.from({length:gridSize}, ()=>Array(gridSize).fill(''));
+  
+  // Place words manually in specific rows (RTL means col is starting position reading right to left)
+  const placements = [
+    { word:"עמליה", row:0, col:2 },   // row 0, cols 2-6
+    { word:"תצפיה", row:2, col:4 },   // row 2, cols 4-8 (reversed: reading RTL)
+    { word:"תהדיד", row:3, col:2 },
+    { word:"מערכה", row:6, col:3 },
+    { word:"קטאע", row:7, col:7 },
+    { word:"רדע", row:10, col:8 },
+    { word:"דפאע", row:5, col:1 },
+    { word:"סלאח", row:8, col:2 },
+    { word:"צואריח", row:4, col:1 },
+    { word:"זאיר", row:9, col:5 },
+  ];
+
+  // Update wsWords with actual placements
+  placements.forEach((p,i) => {
+    wsWords[i].row = p.row;
+    wsWords[i].col = p.col;
+    for (let j=0; j<p.word.length; j++) {
+      grid[p.row][p.col + j] = p.word[j];
+    }
+  });
+
+  // Fill empty cells with random letters
+  for (let r=0; r<gridSize; r++) {
+    for (let c=0; c<gridSize; c++) {
+      if (!grid[r][c]) {
+        grid[r][c] = fillerLetters[Math.floor(Math.random()*fillerLetters.length)];
+      }
+    }
+  }
+}
+
+let wsFirstClick = null;
+let wsFoundCount = 0;
+
+function renderWS() {
+  const wsGrid = document.getElementById('wsGrid');
+  const wsWordsDiv = document.getElementById('wsWords');
+  wsGrid.innerHTML = '';
+  wsWordsDiv.innerHTML = '';
+  wsFoundCount = 0;
+  wsFirstClick = null;
+  document.getElementById('wsScore').textContent = '0 / 10';
+  wsWords.forEach(w => w.found = false);
+
+  for (let r=0; r<gridSize; r++) {
+    for (let c=0; c<gridSize; c++) {
+      const cell = document.createElement('div');
+      cell.className = 'ws-cell';
+      cell.textContent = grid[r][c];
+      cell.dataset.r = r;
+      cell.dataset.c = c;
+      cell.onclick = () => wsClick(r, c, cell);
+      wsGrid.appendChild(cell);
+    }
+  }
+
+  wsWords.forEach(w => {
+    const div = document.createElement('div');
+    div.className = 'ws-word';
+    div.id = 'wsw_' + w.word;
+    div.innerHTML = `${w.word} <span class="meaning">(${w.m})</span>`;
+    wsWordsDiv.appendChild(div);
+  });
+}
+
+function wsClick(r, c, cell) {
+  if (!wsFirstClick) {
+    // First click
+    document.querySelectorAll('.ws-cell.selected').forEach(e=>e.classList.remove('selected'));
+    cell.classList.add('selected');
+    wsFirstClick = { r, c };
+  } else {
+    // Second click - check if it forms a valid word (same row)
+    const r1 = wsFirstClick.r, c1 = wsFirstClick.c;
+    if (r === r1) {
+      const startC = Math.min(c, c1);
+      const endC = Math.max(c, c1);
+      let selected = '';
+      for (let i=startC; i<=endC; i++) selected += grid[r][i];
+
+      // Check against words
+      let found = false;
+      wsWords.forEach(w => {
+        if (!w.found && w.word === selected && w.row === r && w.col === startC) {
+          w.found = true;
+          found = true;
+          wsFoundCount++;
+          sectionScores.ws = wsFoundCount;
+          document.getElementById('wsScore').textContent = wsFoundCount + ' / 10';
+          document.getElementById('wsw_'+w.word).classList.add('found');
+          // Highlight cells
+          for (let i=startC; i<=endC; i++) {
+            const el = document.querySelector(`.ws-cell[data-r="${r}"][data-c="${i}"]`);
+            if (el) { el.classList.remove('selected'); el.classList.add('found'); }
+          }
+          updateProgress();
+          if (wsFoundCount === 10) launchConfetti();
+        }
+      });
+      if (!found) {
+        // Wrong selection - flash
+        for (let i=startC; i<=endC; i++) {
+          const el = document.querySelector(`.ws-cell[data-r="${r}"][data-c="${i}"]`);
+          if (el) { el.classList.add('selected'); setTimeout(()=>el.classList.remove('selected'), 400); }
+        }
+      }
+    }
+    document.querySelectorAll('.ws-cell.selected').forEach(e=>e.classList.remove('selected'));
+    wsFirstClick = null;
+  }
+}
+
+function resetWS() { sectionScores.ws = 0; updateProgress(); renderWS(); }
+buildGrid();
+renderWS();
+</script>
+</body>
+</html>
